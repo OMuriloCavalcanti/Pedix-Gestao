@@ -30,10 +30,3 @@ Thumbs.db
 
 # Test coverage
 coverage/
-
-# Vite
-.vite
-
-# TypeScript
-*.tsbuildinfo
-tsconfig.json

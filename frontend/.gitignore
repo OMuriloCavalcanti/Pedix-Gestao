@@ -23,9 +23,6 @@ dist-ssr
 *.sln
 *.sw?
 
-# Vite
-.vite
-.vite.config.ts
 
 # Arquivos de ambiente
 .env
