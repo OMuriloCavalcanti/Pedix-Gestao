@@ -1,4 +1,5 @@
 import 'dotenv/config';
+import type { SignOptions } from 'jsonwebtoken';
 
 function required(key: string): string {
   const value = process.env[key];
@@ -21,9 +22,9 @@ function resolvePort(defaultPort: number, specificEnvKeys: string[]): number {
 export const config = {
   // Evita conflito quando o ambiente injeta PORT global para todos os processos PM2.
   port: resolvePort(4004, ['NIC_AUTH_PORT', 'AUTH_PORT']),
-  jwt: {
+    jwt: {
     secret: required('JWT_SECRET'),
-    expiresIn: process.env.JWT_EXPIRES_IN || '8h',
+    expiresIn: (process.env.JWT_EXPIRES_IN || '8h') as SignOptions['expiresIn'],
   },
   db: {
     url: required('DATABASE_URL'),
